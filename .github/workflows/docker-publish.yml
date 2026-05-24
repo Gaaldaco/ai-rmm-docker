@@ -63,6 +63,8 @@ jobs:
           context: ./web
           file: web/Dockerfile
           push: true
+          build-args: |
+            VITE_API_URL=${{ vars.VITE_API_URL }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.REPO }}/web:latest
             ${{ env.REGISTRY }}/${{ env.REPO }}/web:${{ github.sha }}
